@@ -1,7 +1,7 @@
 
 /* =====================================================
    CLEAN DESIGN UK — SHARED COMPONENTS
-   File: /cduk-2/js/components.js
+   File: /js/components.js
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -17,23 +17,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   const components = [
     {
       target: "#site-navbar",
-      path: "/cduk-2/components/navbar.html"
+      path: "/components/navbar.html"
     },
     {
       target: "#site-footer",
-      path: "/cduk-2/components/footer.html"
+      path: "/components/footer.html"
     },
     {
       target: "#cookie-consent",
-      path: "/cduk-2/components/cookie-banner.html"
+      path: "/components/cookie-banner.html"
     },
     {
       target: "#floating-whatsapp",
-      path: "/cduk-2/components/floating-whatsapp.html"
+      path: "/components/floating-whatsapp.html"
     },
     {
       target: "#site-testimonials",
-      path: "/cduk-2/components/testimonials.html"
+      path: "/components/testimonials.html"
     }
   ];
 

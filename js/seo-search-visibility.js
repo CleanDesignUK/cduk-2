@@ -3,7 +3,7 @@
    CLEAN DESIGN UK
    SEO & SEARCH VISIBILITY
 
-   /cduk-2/js/seo-search-visibility.js
+   /js/seo-search-visibility.js
 
    Page-specific interactions only.
 =========================================================== */

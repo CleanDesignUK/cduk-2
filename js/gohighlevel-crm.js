@@ -2,7 +2,7 @@
 /* ==========================================================
    CLEAN DESIGN UK
    GOHIGHLEVEL CRM SUPPORT PAGE
-   /cduk-2/js/gohighlevel-crm.js
+   /js/gohighlevel-crm.js
 ========================================================== */
 
 (function () {

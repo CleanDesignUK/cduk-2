@@ -1,7 +1,7 @@
 
 /* ============================================================
    CLEAN DESIGN UK — BRANDING PAGE
-   File: /cduk-2/js/branding.js
+   File: /js/branding.js
 
    Features:
    - Interactive service accordion

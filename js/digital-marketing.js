@@ -2,7 +2,7 @@
 /* ==========================================================
    CLEAN DESIGN UK
    DIGITAL MARKETING PAGE
-   /cduk-2/js/digital-marketing.js
+   /js/digital-marketing.js
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -3,7 +3,7 @@
    CLEAN DESIGN UK
    WEBSITE DESIGN PAGE
 
-   File: /cduk-2/js/website-design.js
+   File: /js/website-design.js
 ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {

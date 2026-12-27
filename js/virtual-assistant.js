@@ -3,7 +3,7 @@
    CLEAN DESIGN UK
    VIRTUAL ASSISTANT SERVICES
 
-   File: /cduk-2/js/virtual-assistant.js
+   File: /js/virtual-assistant.js
 ========================================================== */
 
 (function () {

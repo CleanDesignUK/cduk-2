@@ -3,11 +3,11 @@
    CLEAN DESIGN UK
    INDUSTRY-FOCUSED BLOG ARTICLES
 
-   /cduk-2/css/blog-industry.css
+   /css/blog-industry.css
 
    Load after:
-   /cduk-2/css/styles.css
-   /cduk-2/css/blog.css
+   /css/styles.css
+   /css/blog.css
 
    Only affects .industry-blog
    Global navbar and footer remain untouched.

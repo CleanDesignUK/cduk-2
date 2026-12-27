@@ -3,7 +3,7 @@
    CLEAN DESIGN UK
    SALES FUNNELS & AUTOMATION
 
-   /cduk-2/js/sales-funnels-automation.js
+   /js/sales-funnels-automation.js
 
    Page-specific interactions only.
 ========================================================== */
@@ -300,7 +300,7 @@
      05. ENQUIRY FORM CONTEXT
 
      Actual validation and Web3Forms submission remain
-     handled by /cduk-2/js/forms.js.
+     handled by /js/forms.js.
 
      Do not create a second submit handler here.
   ========================================================= */

@@ -1,7 +1,7 @@
 
 /* ============================================================
    CLEAN DESIGN UK — ECOMMERCE PAGE
-   File: /cduk-2/js/ecommerce.js
+   File: /js/ecommerce.js
 ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {

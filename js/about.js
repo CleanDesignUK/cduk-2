@@ -2,7 +2,7 @@
 /* ==============================================
    CLEAN DESIGN UK
    ABOUT PAGE INTERACTIONS
-   /cduk-2/js/about.js
+   /js/about.js
 ============================================== */
 
 document.addEventListener("DOMContentLoaded", () => {

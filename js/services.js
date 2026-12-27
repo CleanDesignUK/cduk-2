@@ -1,7 +1,7 @@
 
 /* =====================================================
    CLEAN DESIGN UK — SERVICES PAGE
-   File: /cduk-2/js/services.js
+   File: /js/services.js
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
