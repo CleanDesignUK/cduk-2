@@ -117,7 +117,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Parse the customer's address locally. Never open or fetch a submitted site.
+  function websiteAddress(raw) {
+    if (!raw || raw.length > 500 || /[\s\\<>]/.test(raw)) return null;
+    try {
+      const url = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
+      if (!/^https?:$/.test(url.protocol) || url.username || url.password ||
+          !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(url.hostname)) return null;
+      return url;
+    } catch { return null; }
+  }
+
+  let lastSent = 0;
   forms.forEach(form => {
+    let sending = false;
 
     const formStarted = Date.now();
 
@@ -130,8 +143,10 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async event => {
 
       event.preventDefault();
+      if (sending) return;
 
       updateStatus(form, "");
+      if (!form.reportValidity()) return;
 
       const formData = new FormData(form);
 
@@ -171,6 +186,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const site = String(formData.get("current_site") || "").trim();
+      const website = websiteAddress(site);
+      if (site && !website) {
+        updateStatus(form, "Check your website address, for example example.co.uk.", "error");
+        form.elements.current_site.focus();
+        return;
+      }
+      if (website) formData.set("current_site", website.href);
+
       const messageField = form.querySelector('[name="message"]');
 
       if (messageField) {
@@ -180,21 +204,29 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        if (containsInvalidPhone(message)) {
-          updateStatus(form, "Please only include UK phone numbers.", "error");
+        const links = message.match(/(?:https?:\/\/|www\.)[^\s<>]*/gi) || [];
+        const embedded = links.length ? websiteAddress(links[0].replace(/[.,;!?)]+$/, "")) : null;
+        const details = links.length ? message.replace(links[0], "").trim() : message;
+        if (links.length > 1 || (links.length && !embedded) ||
+            (embedded && website && embedded.hostname.replace(/^www\./, "") !== website.hostname.replace(/^www\./, ""))) {
+          updateStatus(form, "Please include just one website address for your project.", "error");
           return;
         }
-
-        if (/https?:\/\/|www\./i.test(message)) {
-          updateStatus(form, "Please remove website links from your message.", "error");
+        if (links.length && details.length < 5) {
+          updateStatus(form, "Please add a few words about what you want to change.", "error");
+          return;
+        }
+        if (containsInvalidPhone(details)) {
+          updateStatus(form, "Please only include UK phone numbers.", "error");
           return;
         }
 
       }
 
-      const lastSubmission = Number(
-        localStorage.getItem("cduk_last_submission") || 0
-      );
+      let lastSubmission = lastSent;
+      try {
+        lastSubmission = Math.max(lastSent, Number(localStorage.getItem("cduk_last_submission")) || 0);
+      } catch { /* Fall back to the in-memory limit when storage is disabled. */ }
 
       if (Date.now() - lastSubmission < 30000) {
         updateStatus(form, "Please wait before submitting another enquiry.", "error");
@@ -203,6 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const button = form.querySelector('[type="submit"]');
 
+      sending = true;
       const originalText = button?.textContent;
 
       if (button) {
@@ -210,9 +243,12 @@ document.addEventListener("DOMContentLoaded", () => {
         button.textContent = "Sending...";
       }
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
       try {
 
         const response = await fetch(form.action, {
+          signal: controller.signal,
           method: "POST",
           body: formData,
           headers: {
@@ -222,16 +258,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const result = await response.json();
 
-        if (!response.ok || result.success === false) {
+        if (!response.ok || result.success !== true) {
           throw new Error("Submission failed");
         }
 
-        localStorage.setItem(
-          "cduk_last_submission",
-          String(Date.now())
-        );
-
+        lastSent = Date.now();
+        try { localStorage.setItem("cduk_last_submission", String(lastSent)); } catch {}
         form.reset();
+        if (pageField) pageField.value = window.location.href;
+        try {
+          if (localStorage.getItem("cduk_cookie_consent") === "accepted" && typeof window.gtag === "function") {
+            window.gtag("event", "generate_lead", {form_name: form.querySelector('[name="name"]').id});
+          }
+        } catch { /* Optional measurement cannot change the delivery result. */ }
 
         updateStatus(
           form,
@@ -250,6 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
       } finally {
+        clearTimeout(timeout);
+        sending = false;
 
         if (button) {
           button.disabled = false;

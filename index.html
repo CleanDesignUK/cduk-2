@@ -141,7 +141,7 @@
           novalidate
         >
           <input type="hidden" name="access_key" value="64b77c31-f500-4317-87f1-feb766e00ea7">
-          <input type="hidden" name="subject" value="Homepage enquiry - Clean Design UK">
+          <input type="hidden" name="subject" value="Free consultation request - Clean Design UK">
           <input type="hidden" name="from_name" value="Clean Design UK Website">
           <input type="hidden" name="page_url" value="">
 
@@ -188,8 +188,22 @@
               required
             >
 
+            <label class="sr-only" for="hero-service">What do you need help with? (optional)</label>
+            <select id="hero-service" name="service">
+              <option value="">Service (optional)</option>
+              <option>Website Design</option>
+              <option>Website Redesign</option>
+              <option>Ecommerce</option>
+              <option>SEO</option>
+              <option>Branding</option>
+              <option>Digital Marketing</option>
+              <option>Sales Funnels &amp; Automation</option>
+              <option>GoHighLevel CRM</option>
+              <option>Other</option>
+            </select>
+
             <button type="submit" class="btn btn-primary">
-              Get a quote
+              Request free consultation
             </button>
 
           </div>
@@ -969,7 +983,12 @@
               </div>
 
               <div class="form-field full-width">
-                <label for="cta-message">Project Details</label>
+                <label for="cta-site">Current website (optional)</label>
+                <input id="cta-site" name="current_site" type="text" inputmode="url" maxlength="500" placeholder="example.co.uk" autocapitalize="none" spellcheck="false">
+              </div>
+
+              <div class="form-field full-width">
+                <label for="cta-message">Project details</label>
                 <textarea
                   id="cta-message"
                   name="message"
