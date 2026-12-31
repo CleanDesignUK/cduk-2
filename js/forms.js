@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      if (!validUKPhone(phone)) {
+      if (phone && !validUKPhone(phone)) {
         updateStatus(form, "Please enter a valid UK phone number.", "error");
         return;
       }
